@@ -1,0 +1,69 @@
+{
+  "definitions": {
+    "Session": {
+      "properties": {
+        "number": {
+          "description": "The number of the current session",
+          "exclusiveMinimum": 0,
+          "title": "Number",
+          "type": "integer"
+        },
+        "type": {
+          "$ref": "#/definitions/SessionType",
+          "default": "SteadyState",
+          "description": "The session type."
+        },
+        "duration": {
+          "description": "The session duration.",
+          "format": "duration",
+          "title": "Duration",
+          "type": "string"
+        }
+      },
+      "required": [
+        "number",
+        "duration"
+      ],
+      "title": "Session",
+      "type": "object"
+    },
+    "SessionType": {
+      "enum": [
+        "Training",
+        "SteadyState"
+      ],
+      "title": "SessionType",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "animal": {
+      "description": "The ID of the animal.",
+      "title": "Animal",
+      "type": "string"
+    },
+    "batch": {
+      "description": "The batch to which the animal belongs to.",
+      "title": "Batch",
+      "type": "string"
+    },
+    "session": {
+      "$ref": "#/definitions/Session",
+      "description": "Session-related parameters."
+    },
+    "device_port": {
+      "description": "The device serial port.",
+      "pattern": "^COM\\d+$",
+      "title": "Device Port",
+      "type": "string"
+    }
+  },
+  "required": [
+    "animal",
+    "batch",
+    "session",
+    "device_port"
+  ],
+  "title": "Config",
+  "type": "object"
+}

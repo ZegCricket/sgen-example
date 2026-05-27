@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../src/config/schemas/config-schema.json
+animal: animal_name
+batch: batch_name
+session:
+  number: 1
+  type: SteadyState
+  duration: 02:00:00
+device_port: COM3
